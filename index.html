@@ -1,74 +1,173 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Porto Bank</title>
-<meta name="theme-color" content="#0033A0">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Porto Bank","short_name":"Porto Bank","display":"standalone","background_color":"%230033A0","theme_color":"%230033A0","start_url":".","icons":[]}'>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porto Bank - Processos</title>
 <style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:#F2F4F8;color:#111}
-header{background:#0033A0;color:#fff;padding:22px 18px 28px;border-radius:0 0 24px 24px}
-header small{opacity:.8}
-header h1{margin:6px 0 0;font-size:28px}
-header p{margin:6px 0 0;opacity:.9}
-.search{margin:-18px 16px 0;background:#fff;padding:14px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
-.search input{width:100%;padding:14px;border:1.5px solid #E5E7EB;border-radius:12px;font-size:16px;outline:none}
-.search input:focus{border-color:#0033A0}
-.grid{padding:16px;display:grid;gap:12px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.card b{font-size:17px}
-.card p{color:#666;margin:6px 0 0;font-size:14px}
-.btn{background:#00C1A6;color:#fff;border:0;width:100%;padding:15px;border-radius:12px;font-weight:700;font-size:16px;margin-top:12px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.badge{background:#E6F7F3;color:#00876A;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.balance{font-size:32px;font-weight:800;margin:8px 0 0}
-footer{padding:10px 16px 30px;text-align:center;color:#888;font-size:12px}
-#updateBtn{display:none;background:#FFB800;color:#111}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Arial}
+body{background:#0b1e3a}
+header{background:#0b1e3a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+header h1{font-size:19px} header h1 span{color:#00c853}
+button{cursor:pointer;border:0;border-radius:999px;padding:9px 14px;font-weight:700}
+.btn-green{background:#00c853;color:#fff}.btn-white{background:#fff;color:#0b1e3a}.btn-ghost{background:#1c355e;color:#fff}
+.toggle{background:#1c355e;padding:4px;border-radius:999px;display:flex}.toggle button{background:transparent;color:#bcd;padding:7px 12px}.toggle button.active{background:#fff;color:#0b1e3a}
+#home{background:#0b1e3a;color:#fff;padding:30px 18px 20px;text-align:center}
+#home h2{font-size:28px;margin-bottom:6px}#home p{opacity:.8;font-size:14px}
+.search-big{max-width:680px;margin:22px auto 14px;display:flex;background:#fff;border-radius:999px;padding:6px 6px 6px 20px;align-items:center;gap:8px}
+.search-big input{flex:1;border:0;outline:0;font-size:17px;padding:12px 0}.search-big button{background:#00c853;color:#fff;padding:14px 22px;font-size:15px}
+.search-hint{font-size:12px;opacity:.7}.search-hint b{color:#fff}
+.quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}.quick button{background:#1c355e;color:#fff}.quick button.active{background:#fff;color:#0b1e3a}
+.wallet-bar{background:#fff;color:#111;margin:14px auto 0;max-width:900px;border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.wallet-bar button{background:#eef1f5;color:#333}.wallet-bar button.active{background:#0b1e3a;color:#fff}.wallet-bar b{font-size:13px}
+#board{display:flex;gap:12px;overflow-x:auto;padding:16px;align-items:flex-start}
+.column{background:#eef1f5;min-width:290px;max-width:290px;border-radius:16px;padding:10px}
+.col-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}.col-head b{font-size:13px}.count{background:#0b1e3a;color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
+.dots{background:#fff;padding:5px 9px}.menu{position:absolute;right:0;top:30px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);width:220px;display:none;z-index:5}.menu button{display:block;width:100%;text-align:left;background:#fff;color:#111;border-radius:0;padding:11px 12px}.menu button.danger{color:#d32f2f}.col-actions{position:relative}
+.card{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.avatar{width:36px;height:36px;border-radius:50%;background:#0b1e3a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.card-top{display:flex;gap:9px;align-items:center}.card-top small{color:#666;display:block}
+.ticket{font-size:11px;color:#888;margin:6px 0 8px}.ticket b{color:#0b1e3a;font-size:12px}
+.bubble{border-radius:14px 14px 14px 4px;padding:8px 10px;font-size:12.5px;margin-bottom:6px}.bubble.client{background:#f1f1f1}.bubble.porto{background:#d9fdd3;margin-left:auto;border-radius:14px 14px 4px 14px}.meta{font-size:10px;color:#666;text-align:right}
+.card-foot{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.pill{background:#eef1f5;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:600}
+.status{font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;margin-left:auto}.st-aprovado{background:#c8e6c9}.st-aguardando{background:#ffe0b2}.st-negado{background:#ffcdd2}.st-analise{background:#fff3cd}
+.add-col{min-width:240px;background:rgba(255,255,255,.12);color:#fff;border-radius:16px;padding:16px;text-align:left;font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:20;padding:12px}.overlay.open{display:grid}
+.modal{background:#fff;width:min(720px,100%);border-radius:20px;overflow:hidden;max-height:94vh;overflow-y:auto}
+.modal-head{background:#0b1e3a;color:#fff;padding:16px;display:flex;justify-content:space-between}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 0;background:#f8f9fa;border-bottom:1px solid #eee}
+.tabs button{background:#eef1f5;color:#333;padding:8px 12px;font-size:12px;white-space:nowrap}.tabs button.active{background:#0b1e3a;color:#fff}
+.modal-body{padding:16px}
+.sticky-box{background:#fdf6e3;border:2px dashed #e6c200;border-radius:16px;padding:14px}
+.sticky-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sticky-grid{display:flex;gap:10px;flex-wrap:wrap}
+.note{width:150px;min-height:110px;padding:28px 10px 10px 10px;border-radius:4px;position:relative;font-size:12.5px;line-height:1.3;box-shadow:0 3px 8px rgba(0,0,0,.12);transform:rotate(-1deg)}
+.note:nth-child(2){transform:rotate(1deg)}.note.yellow{background:#fff68f}.note.pink{background:#ffc7d1}.note.green{background:#b8f0c8}.note.blue{background:#bde0ff}
+.note .pin{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#d32f2f}
+.note .x{position:absolute;top:4px;right:6px;background:rgba(255,255,255,.8);width:20px;height:20px;border-radius:50%;padding:0;font-size:12px}
+.chat{background:#ece5dd;padding:14px;border-radius:14px;margin-top:14px}
+.msg{background:#fff;border-radius:12px 12px 12px 4px;padding:10px;margin-bottom:8px;font-size:13px;max-width:88%}.msg.me{background:#d9fdd3;margin-left:auto;border-radius:12px 12px 4px 12px}.msg.internal{background:#fff8e1;border:1px dashed #e6a800}.msg b{font-size:12px}.msg span{font-size:10px;color:#666;float:right}
+.badge{font-size:9px;padding:2px 6px;border-radius:999px;font-weight:800;margin-left:6px}.badge-int{background:#ffecb3;color:#7a5c00}.badge-ext{background:#c8e6c9;color:#1b5e20}
+.input-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.input-row input{flex:1;min-width:200px;padding:12px;border-radius:999px;border:1px solid #ddd}.input-row button{background:#00a884;color:#fff}
+.seg{display:flex;background:#eee;border-radius:999px;padding:3px;flex-wrap:wrap}.seg button{background:transparent;color:#555;padding:7px 11px;font-size:12px}.seg button.active{background:#0b1e3a;color:#fff}
+.del-box{background:#fff3f3;border:1px solid #ffcdd2;padding:12px;border-radius:12px;margin-top:12px}.del-box button{width:100%;margin-top:8px}
+.doc{border:1px solid #eee;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.doc b{font-size:13px}.doc small{color:#666;display:block}.doc-btns{display:flex;gap:6px;flex-shrink:0}.doc-btns button{padding:7px 10px;font-size:12px}.btn-down{background:#0b1e3a;color:#fff}.btn-del{background:#ffebee;color:#d32f2f}
+.assign{margin-top:10px;background:#f1f1f1;border-radius:12px;padding:10px;font-size:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.assign select{padding:8px;border-radius:999px;border:1px solid #ddd}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0b1e3a;color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;z-index:99;display:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
-<header>
-<small>PORTO BANK • v1</small>
-<h1>Olá, Edson 👋</h1>
-<p>Seu banco, no seu bolso.</p>
-</header>
+<header><h1>PORTO <span>BANK</span> • Processos</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="toggle"><button id="btnAnalista" class="active" onclick="setView('analista')">Visão Analista</button><button id="btnCliente" onclick="setView('cliente')">Visão Cliente</button></div><button class="btn-green" onclick="newCard()">+ Novo Processo</button><button class="btn-white" onclick="addColumn()">+ Nova Coluna</button></div></header>
 
-<div class="search">
-<input id="busca" placeholder="🔍 Pesquisar: Pix, cartão, fatura..." oninput="filtrar()">
+<div id="home">
+  <h2 id="homeTitle">Olá, Edson 👋</h2>
+  <p>Busque direto pelo protocolo, sem precisar procurar no quadro</p>
+  <div class="search-big"><span style="font-size:22px">🔍</span><input id="searchInput" placeholder="Digite o protocolo... ex: 20261128-4829" onkeydown="if(event.key==='Enter') doSearch()"><button onclick="doSearch()">Buscar</button></div>
+  <div class="search-hint">Formato novo: <b>AAAAMMDD + número</b> • Ex: hoje = <b id="todayExample">20261128-XXXX</b> • Pode buscar também por nome</div>
+  <div class="quick"><button class="active" onclick="setHomeTab(this,'board')">📋 Ver Quadro</button><button onclick="setHomeTab(this,'wallet')">💼 Minha Carteira</button><button onclick="setHomeTab(this,'search')">🔍 Só Pesquisa</button></div>
+  <div class="wallet-bar" id="walletBar"><b>Carteira:</b><button id="wAll" onclick="setWallet('all')">Todos</button><button id="wMine" class="active" onclick="setWallet('mine')">Minha Carteira - Edson</button><button id="wUn" onclick="setWallet('unassigned')">Sem Analista</button><span style="font-size:12px;color:#666">• Na visão do cliente, carteira não aparece</span></div>
+  <div id="searchResult" style="max-width:680px;margin:14px auto 0;text-align:left"></div>
 </div>
 
-<div class="grid">
-<div class="card">
-<div class="top"><b>Carteira</b><span class="badge">● Ativa</span></div>
-<div class="balance">R$ 4.280,90</div>
-<p>Conta Porto Bank • **** 1234</p>
-<button class="btn" onclick="alert('Pix enviado! (demonstração)')">Fazer Pix</button>
-</div>
+<div id="board"></div>
 
-<div class="card item"><b>💳 Cartão Porto</b><p>Fatura atual: R$ 1.240,00 • Vence 10/12</p></div>
-<div class="card item"><b>📄 Fatura</b><p>Ver fatura detalhada e parcelamento</p></div>
-<div class="card item"><b>🛡️ Seguro</b><p>Porto Seguro - cotação em 1 min</p></div>
-<div class="card item"><b>🚗 Skyplay</b><p>Seu projeto - mobilidade e apresentação</p></div>
-
-<button id="updateBtn" class="btn" onclick="location.reload()">🔄 Nova versão disponível - Atualizar</button>
-</div>
-
-<footer>Porto Bank • PWA v1 • Feito para apresentar no celular</footer>
-
+<div class="overlay" id="overlay"><div class="modal">
+<div class="modal-head"><div><b id="mTitle">Edson</b><div id="mSub" style="font-size:12px;opacity:.8"></div></div><button class="btn-ghost" onclick="closeModal()">✕</button></div>
+<div class="tabs"><button class="active" onclick="setTab(this,'overview')">Visão Geral</button><button onclick="setTab(this,'card')">Cartão do Processo</button><button onclick="setTab(this,'inter')">Interações</button><button onclick="setTab(this,'doc')">Documentos</button><button onclick="setTab(this,'notes')">Notas & Tarefas</button><button onclick="setTab(this,'hist')">Histórico</button></div>
+<div class="modal-body" id="tabContent"></div></div></div>
+<div class="overlay" id="delOverlay"><div class="modal"><div class="modal-head"><b>Excluir coluna</b><button class="btn-ghost" onclick="closeDel()">✕</button></div><div class="modal-body"><p id="delText"></p><div class="del-box"><button class="btn-ghost" style="background:#d32f2f" onclick="confirmDel('delete')">Excluir coluna junto com os cards</button><button class="btn-ghost" style="background:#0b1e3a" onclick="confirmDel('move')">Excluir coluna e mover todos os cards para Processo Criado</button><button onclick="closeDel()">Cancelar</button></div></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" style="display:none" onchange="onFileSelected(event)">
 <script>
-function filtrar(){
-  let q=document.getElementById('busca').value.toLowerCase();
-  document.querySelectorAll('.item').forEach(el=>{
-    el.style.display = el.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+let view='analista', tab='overview', commentType='externa', walletFilter='mine', homeTab='board';
+let stages=["Processo Criado","Em Análise","Aguardando Cliente / Pendência","Retorno Cliente / AJ","Aprovado - Confirmação de Valores","Emissão de Contrato","Aguardando Assinatura","Emissão de ITBI","Pendente Pagamento do ITBI","ITBI Emitido","ITBI Pago","Fase de Registro","Liberação de Crédito","Processo Concluído","Negado / Cancelado"];
+const KEY='porto_bank_v2';
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({stages,cards})); }catch(e){} }
+function load(){
+  try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d && d.cards){ stages=d.stages; return d.cards; } }catch(e){}
+  return null;
+}
+function makeTicket(){ const d=new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${Math.floor(1000+Math.random()*9000)}`; }
+document.getElementById('todayExample').innerText = (()=>{const d=new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-XXXX`;})();
+let cards = load() || [
+{id:1,client:"Edson Antônio Fernandes",ticket:"20261128-4829",stage:"Em Análise",assigned:"Edson",notes:[{text:"Aguardar assinatura até sexta-feira",color:"yellow"}],files:[{name:"RG.pdf",size:"1,2 MB",by:"cliente",url:""}],msgs:[{from:"cliente",text:"Boa tarde, já enviei os documentos.",type:"externa"},{from:"porto",text:"Recebemos, estamos em análise. ✅",type:"externa"},{from:"porto",text:"INTERNO: conferir renda.",type:"interna"}]},
+{id:2,client:"Maria Silva",ticket:"20261128-9157",stage:"Aguardando Cliente / Pendência",assigned:"Edson",notes:[{text:"Falta comprovante de renda",color:"yellow"}],files:[],msgs:[{from:"porto",text:"Falta o comprovante de renda.",type:"externa"}]},
+{id:3,client:"João Santos",ticket:"20261127-1023",stage:"Processo Criado",assigned:"",notes:[],files:[],msgs:[{from:"cliente",text:"Quero iniciar meu processo.",type:"externa"}]},
+];
+let delStage=null, currentCard=null;
+function toast(m){ const t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
+function esc(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function senderName(m){ if(m.type==='interna') return 'Edson Antônio Fernandes do Nascimento'; if(view==='cliente') return m.from==='porto'?'Porto Bank':'Você'; return m.from==='porto'?'Porto Bank':'Edson Antônio Fernandes do Nascimento'; }
+function fileBy(f){ if(view==='cliente') return f.by==='porto'?'Porto Bank':'Você'; return f.by==='porto'?'Porto Bank':'Edson Antônio Fernandes do Nascimento'; }
+function visibleMsgs(c){ if(view==='cliente') return c.msgs.filter(m=>m.type!=='interna'); return c.msgs; }
+function filteredCards(){ if(view==='cliente') return cards; if(walletFilter==='mine') return cards.filter(c=>c.assigned==='Edson'); if(walletFilter==='unassigned') return cards.filter(c=>!c.assigned); return cards; }
+function updateWalletCounts(){ const mine=cards.filter(c=>c.assigned==='Edson').length; const un=cards.filter(c=>!c.assigned).length; document.getElementById('wAll').innerText=`Todos (${cards.length})`; document.getElementById('wMine').innerText=`Minha Carteira - Edson (${mine})`; document.getElementById('wUn').innerText=`Sem Analista (${un})`; }
+function statusClass(st){ if(st.includes('Negado')) return 'st-negado'; if(st.includes('Aprovado')) return 'st-aprovado'; if(st.includes('Aguardando')) return 'st-aguardando'; return 'st-analise'; }
+function render(){
+  updateWalletCounts();
+  document.getElementById('walletBar').style.display = view==='cliente' ? 'none' : 'flex';
+  document.getElementById('homeTitle').innerText = view==='cliente' ? 'Olá, acompanhe seu processo 👋' : 'Olá, Edson 👋';
+  const b=document.getElementById('board'); b.innerHTML='';
+  const listAll=filteredCards();
+  if(homeTab==='search'){ b.innerHTML='<div style="color:#fff;text-align:center;width:100%;padding:30px">Use a pesquisa gigante lá em cima para achar pelo protocolo.<br><button class="btn-white" style="margin-top:12px" onclick="setHomeTab(document.querySelector(\'.quick button\'),\'board\')">Voltar para o quadro</button></div>'; return; }
+  let html='';
+  stages.forEach(st=>{ const list=listAll.filter(c=>c.stage===st); if(homeTab==='wallet' && list.length===0) return;
+    html+=`<div class="column"><div class="col-head"><div><b>${esc(st)}</b> <span class="count">${list.length}</span></div><div class="col-actions"><button class="dots" onclick="toggleMenu(event,'m${esc(st)}')">⋯</button><div class="menu" id="m${esc(st)}"><button onclick="renameColumn('${esc(st)}')">✏️ Renomear</button><button class="danger" onclick="askDelete('${esc(st)}')">🗑️ Excluir coluna</button></div></div></div>`;
+    list.forEach(c=>{ const vis=visibleMsgs(c); const cls=statusClass(st);
+      html+=`<div class="card" onclick="openCard(${c.id})"><div class="card-top"><div class="avatar">${view==='cliente'?'PB':'EF'}</div><div><b>${view==='cliente'?'Porto Bank':esc(c.client)}</b><small>${view==='cliente'?'Atendimento Porto Bank':'Carteira: '+(esc(c.assigned)||'Sem analista')}</small></div><span class="status ${cls}">${esc(st.length>16?st.slice(0,16)+'...':st)}</span></div><div class="ticket">Protocolo: <b>${esc(c.ticket)}</b><br>${view==='cliente'?'Porto Bank':'Edson'}</div>${c.notes.length?`<div style="background:#fff68f;padding:7px 9px;border-radius:8px;font-size:11px;margin-bottom:6px">📌 ${esc(c.notes[0].text)}</div>`:''}<div class="bubble client">${esc(vis[0]?.text||'Sem mensagens')}</div><div class="bubble porto">${esc(vis[1]?.text||'Aguardando retorno...')}<div class="meta">10:42 ✓✓</div></div><div class="card-foot"><span class="pill">💬 Comentários (${vis.length})</span><span class="pill">📎 Arquivos (${c.files.length})</span><span class="pill">📝 Notas (${c.notes.length})</span></div></div>`;
+    });
+    html+=`</div>`;
   });
+  html+=`<button class="add-col" onclick="addColumn()">+ Nova Coluna</button>`;
+  b.innerHTML=html;
 }
-if('serviceWorker' in navigator){
-  let swCode = `self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})`;
-  let blob = new Blob([swCode],{type:'text/javascript'});
-  navigator.serviceWorker.register(URL.createObjectURL(blob));
+function doSearch(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase(); const res=document.getElementById('searchResult');
+  if(!q){ res.innerHTML=''; return; }
+  const found=cards.filter(c=>c.ticket.toLowerCase().includes(q)||c.client.toLowerCase().includes(q));
+  if(!found.length){ res.innerHTML=`<div style="background:#fff;color:#111;border-radius:12px;padding:14px">Nenhum processo com <b>${esc(q)}</b>. Verifique o protocolo: formato <b>AAAAMMDD-XXXX</b> ex: 20261128-4829</div>`; return; }
+  res.innerHTML=found.map(c=>`<div style="background:#fff;color:#111;border-radius:12px;padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>${esc(c.client)}</b><br><span style="font-size:13px">Protocolo: <b>${esc(c.ticket)}</b> • ${esc(c.stage)} • Carteira: ${esc(c.assigned)||'Sem analista'}</span></div><button class="btn-green" onclick="openCard(${c.id})">Abrir →</button></div>`).join('');
 }
+function setHomeTab(btn,t){ document.querySelectorAll('.quick button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); homeTab=t; render(); }
+function setWallet(w){ walletFilter=w; ['wAll','wMine','wUn'].forEach(id=>document.getElementById(id).classList.remove('active')); document.getElementById(w==='all'?'wAll':w==='mine'?'wMine':'wUn').classList.add('active'); homeTab='wallet'; render(); }
+function toggleMenu(e,id){ e.stopPropagation(); document.querySelectorAll('.menu').forEach(m=>m.style.display='none'); const m=document.getElementById(id); if(m) m.style.display=m.style.display==='block'?'none':'block'; }
+document.addEventListener('click',()=>document.querySelectorAll('.menu').forEach(m=>m.style.display='none'));
+function setView(v){ view=v; document.getElementById('btnAnalista').className=v==='analista'?'active':''; document.getElementById('btnCliente').className=v==='cliente'?'active':''; render(); if(currentCard) openCard(currentCard.id); }
+function addColumn(){ const n=prompt('Nome da nova coluna:'); if(n){ stages.splice(stages.length-1,0,n); save(); render(); } }
+function renameColumn(old){ const n=prompt('Novo nome:',old); if(n){ stages=stages.map(s=>s===old?n:s); cards.forEach(c=>{if(c.stage===old)c.stage=n}); save(); render(); } }
+function askDelete(st){ delStage=st; const count=cards.filter(c=>c.stage===st).length; if(count===0){ if(confirm(`Excluir coluna "${st}"?`)){ stages=stages.filter(s=>s!==st); save(); render(); } return; } document.getElementById('delText').innerText=`A coluna "${st}" tem ${count} processo(s). O que você quer fazer?`; document.getElementById('delOverlay').classList.add('open'); }
+function confirmDel(mode){ if(mode==='delete') cards=cards.filter(c=>c.stage!==delStage); else cards.forEach(c=>{if(c.stage===delStage)c.stage='Processo Criado';}); stages=stages.filter(s=>s!==delStage); closeDel(); save(); render(); }
+function closeDel(){ document.getElementById('delOverlay').classList.remove('open'); }
+function newCard(){ const name=prompt('Nome do cliente:'); if(!name) return; const t=makeTicket(); cards.push({id:Date.now(),client:name,ticket:t,stage:'Processo Criado',assigned:'Edson',notes:[],files:[],msgs:[{from:'cliente',text:'Novo processo criado.',type:'externa'}]}); save(); render(); toast('Novo processo criado! Protocolo: '+t); }
+function openCard(id){ currentCard=cards.find(c=>c.id===id); document.getElementById('mTitle').innerText= view==='cliente'?'Porto Bank':currentCard.client; document.getElementById('mSub').innerText='Protocolo: '+currentCard.ticket+' • '+currentCard.stage; renderTab(); document.getElementById('overlay').classList.add('open'); }
+function setTab(btn,t){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); tab=t; renderTab(); }
+function renderTab(){
+ const c=currentCard; if(!c) return;
+ const notesHtml=`<div class="sticky-box"><div class="sticky-head"><div><b>📌 Informações Importantes</b><div style="font-size:11px;color:#666">Primeira coisa a ver ao tratar esse processo</div></div><span style="font-size:11px;background:#fff3cd;padding:4px 8px;border-radius:999px;font-weight:700">⭐ ${c.notes.length} notas</span></div><div class="sticky-grid">${c.notes.map((n,i)=>`<div class="note ${n.color}"><div class="pin"></div><button class="x" onclick="removeNote(${i})">✕</button>${esc(n.text)}</div>`).join('')}<button onclick="addNote()" style="width:150px;min-height:110px;border:2px dashed #ccc;background:#fff;border-radius:8px">+ Add Note<br><small>Adicionar nota</small></button></div></div>`;
+ const vis=visibleMsgs(c);
+ const chatHtml=`<div class="chat">${vis.map(m=>`<div class="msg ${m.from==='porto'?'me':''} ${m.type==='interna'?'internal':''}"><b>${senderName(m)}</b>${m.type==='interna'?'<span class="badge badge-int">🔒 INTERNA</span>':'<span class="badge badge-ext">🌍 EXTERNA</span>'}<p style="margin-top:4px">${esc(m.text)}</p><span>10:42 ✓✓</span></div>`).join('')||'<p style="font-size:13px">Sem comentários visíveis.</p>'}</div><div style="font-size:12px;margin-top:12px;font-weight:700">Escrever comentário como:</div><div class="seg" style="margin-top:6px"><button id="segExt" class="active" onclick="setCommentType('externa')">🌍 Externa - cliente vê como Porto Bank</button><button id="segInt" onclick="setCommentType('interna')">🔒 Interna - só analista vê</button></div><div class="input-row"><input id="newMsg" placeholder="Escreva um comentário..."><button onclick="sendMsg()">Enviar</button></div><div style="font-size:11px;color:#666;margin-top:6px" id="typeHint">🌍 Externa: vai aparecer para o cliente como <b>Porto Bank</b>.</div>`;
+ const docsHtml=`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Documentos (${c.files.length})</h3><button class="btn-green" onclick="triggerFile()">📎 + Incluir Arquivo</button></div>${c.files.map((f,i)=>`<div class="doc"><div><b>📄 ${esc(f.name)}</b><small>${esc(f.size)} • Enviado por ${fileBy(f)}</small></div><div class="doc-btns"><button class="btn-down" onclick="downloadFile(${i})">⬇ Baixar</button><button class="btn-del" onclick="deleteFile(${i})">🗑</button></div></div>`).join('') || '<p style="font-size:13px;color:#888">Nenhum arquivo ainda.</p>'}</div>`;
+ const assignHtml= view==='analista' ? `<div class="assign"><b>💼 Carteira:</b><select id="assignSel" onchange="changeAssign(this.value)"><option value="">Sem analista</option><option value="Edson" ${c.assigned==='Edson'?'selected':''}>Edson Antônio</option><option value="Maria" ${c.assigned==='Maria'?'selected':''}>Maria</option><option value="João" ${c.assigned==='João'?'selected':''}>João</option></select><span>Processo designado para: <b>${esc(c.assigned)||'Ninguém'}</b></span></div>` : '';
+ let body='';
+ if(tab==='overview') body=notesHtml+assignHtml+chatHtml+`<div style="margin-top:14px"><b>Visão Geral</b><p style="font-size:13px;color:#444;margin-top:6px">Protocolo ${esc(c.ticket)} • Etapa: ${esc(c.stage)} • Carteira: ${esc(c.assigned)||'Sem analista'}</p></div>`;
+ if(tab==='card') body=notesHtml+assignHtml+`<h3 style="margin-top:14px">Cartão do Processo</h3><p style="font-size:13px;margin-top:8px">Cliente: ${view==='cliente'?'Porto Bank':esc(c.client)}<br>Protocolo: ${esc(c.ticket)}<br>Etapa: ${esc(c.stage)}</p>`+chatHtml;
+ if(tab==='inter') body=notesHtml+assignHtml+`<h3 style="margin-top:14px">Interações</h3>`+chatHtml;
+ if(tab==='doc') body=notesHtml+assignHtml+docsHtml;
+ if(tab==='notes') body=notesHtml+`<h3 style="margin-top:14px">Notas & Tarefas</h3><p style="font-size:13px;margin-top:8px">Notas importantes no quadrinho acima.</p>`;
+ if(tab==='hist') body=notesHtml+`<h3 style="margin-top:14px">Histórico</h3><p style="font-size:13px;margin-top:8px">• Processo criado - Protocolo ${esc(c.ticket)}<br>• Movido para ${esc(c.stage)}</p>`;
+ document.getElementById('tabContent').innerHTML=body;
+ if(commentType==='interna'){ const e=document.getElementById('segExt'); const ii=document.getElementById('segInt'); if(e&&ii){ e.classList.remove('active'); ii.classList.add('active'); document.getElementById('typeHint').innerHTML='🔒 Interna: <b>só analista vê</b>.'; } }
+}
+function changeAssign(v){ currentCard.assigned=v; save(); renderTab(); render(); }
+function setCommentType(t){ commentType=t; document.getElementById('segExt').classList.toggle('active',t==='externa'); document.getElementById('segInt').classList.toggle('active',t==='interna'); document.getElementById('typeHint').innerHTML= t==='externa' ? '🌍 Externa: vai aparecer para o cliente como <b>Porto Bank</b>.' : '🔒 Interna: <b>só analista vê</b>.'; }
+function addNote(){ const t=prompt('Escreva a informação importante:'); if(!t) return; const colors=['yellow','pink','green','blue']; currentCard.notes.push({text:t,color:colors[Math.floor(Math.random()*colors.length)]}); save(); renderTab(); render(); }
+function removeNote(i){ if(confirm('Retirar essa nota?')){ currentCard.notes.splice(i,1); save(); renderTab(); render(); } }
+function sendMsg(){ const inp=document.getElementById('newMsg'); if(!inp.value) return; currentCard.msgs.push({from: view==='cliente'?'cliente':'porto', text:inp.value, type: commentType}); inp.value=''; save(); renderTab(); render(); }
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+function triggerFile(){ document.getElementById('fileInput').click(); }
+function onFileSelected(e){ const file=e.target.files[0]; if(!file) return; const url=URL.createObjectURL(file); const size= file.size>1024*1024 ? (file.size/1024/1024).toFixed(1)+' MB' : Math.max(1,Math.round(file.size/1024))+' KB'; currentCard.files.push({name:file.name,size:size,by: view==='cliente'?'cliente':'porto', url:url}); e.target.value=''; save(); renderTab(); render(); toast('Arquivo "'+file.name+'" incluído!'); }
+function downloadFile(i){ const f=currentCard.files[i]; if(f.url){ const a=document.createElement('a'); a.href=f.url; a.download=f.name; a.click(); } else { toast('Download simulado: "'+f.name+'"'); } }
+function deleteFile(i){ if(confirm('Excluir "'+currentCard.files[i].name+'"?')){ currentCard.files.splice(i,1); save(); renderTab(); render(); } }
+render();
 </script>
 </body>
 </html>
