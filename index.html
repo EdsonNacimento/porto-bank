@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porto Bank</title>
+<meta name="theme-color" content="#0033A0">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Porto Bank","short_name":"Porto Bank","display":"standalone","background_color":"%230033A0","theme_color":"%230033A0","start_url":".","icons":[]}'>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#F2F4F8;color:#111}
+header{background:#0033A0;color:#fff;padding:22px 18px 28px;border-radius:0 0 24px 24px}
+header small{opacity:.8}
+header h1{margin:6px 0 0;font-size:28px}
+header p{margin:6px 0 0;opacity:.9}
+.search{margin:-18px 16px 0;background:#fff;padding:14px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.search input{width:100%;padding:14px;border:1.5px solid #E5E7EB;border-radius:12px;font-size:16px;outline:none}
+.search input:focus{border-color:#0033A0}
+.grid{padding:16px;display:grid;gap:12px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card b{font-size:17px}
+.card p{color:#666;margin:6px 0 0;font-size:14px}
+.btn{background:#00C1A6;color:#fff;border:0;width:100%;padding:15px;border-radius:12px;font-weight:700;font-size:16px;margin-top:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{background:#E6F7F3;color:#00876A;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.balance{font-size:32px;font-weight:800;margin:8px 0 0}
+footer{padding:10px 16px 30px;text-align:center;color:#888;font-size:12px}
+#updateBtn{display:none;background:#FFB800;color:#111}
+</style>
+</head>
+<body>
+<header>
+<small>PORTO BANK • v1</small>
+<h1>Olá, Edson 👋</h1>
+<p>Seu banco, no seu bolso.</p>
+</header>
+
+<div class="search">
+<input id="busca" placeholder="🔍 Pesquisar: Pix, cartão, fatura..." oninput="filtrar()">
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="top"><b>Carteira</b><span class="badge">● Ativa</span></div>
+<div class="balance">R$ 4.280,90</div>
+<p>Conta Porto Bank • **** 1234</p>
+<button class="btn" onclick="alert('Pix enviado! (demonstração)')">Fazer Pix</button>
+</div>
+
+<div class="card item"><b>💳 Cartão Porto</b><p>Fatura atual: R$ 1.240,00 • Vence 10/12</p></div>
+<div class="card item"><b>📄 Fatura</b><p>Ver fatura detalhada e parcelamento</p></div>
+<div class="card item"><b>🛡️ Seguro</b><p>Porto Seguro - cotação em 1 min</p></div>
+<div class="card item"><b>🚗 Skyplay</b><p>Seu projeto - mobilidade e apresentação</p></div>
+
+<button id="updateBtn" class="btn" onclick="location.reload()">🔄 Nova versão disponível - Atualizar</button>
+</div>
+
+<footer>Porto Bank • PWA v1 • Feito para apresentar no celular</footer>
+
+<script>
+function filtrar(){
+  let q=document.getElementById('busca').value.toLowerCase();
+  document.querySelectorAll('.item').forEach(el=>{
+    el.style.display = el.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+  });
+}
+if('serviceWorker' in navigator){
+  let swCode = `self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})`;
+  let blob = new Blob([swCode],{type:'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob));
+}
+</script>
+</body>
+</html>
