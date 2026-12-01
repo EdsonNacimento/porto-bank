@@ -50,20 +50,22 @@ button{cursor:pointer;border:0;border-radius:999px;padding:9px 14px;font-weight:
 .input-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.input-row input{flex:1;min-width:200px;padding:12px;border-radius:999px;border:1px solid #ddd}.input-row button{background:#00a884;color:#fff}
 .seg{display:flex;background:#eee;border-radius:999px;padding:3px;flex-wrap:wrap}.seg button{background:transparent;color:#555;padding:7px 11px;font-size:12px}.seg button.active{background:#0b1e3a;color:#fff}
 .del-box{background:#fff3f3;border:1px solid #ffcdd2;padding:12px;border-radius:12px;margin-top:12px}.del-box button{width:100%;margin-top:8px}
-.doc{border:1px solid #eee;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.doc b{font-size:13px}.doc small{color:#666;display:block}.doc-btns{display:flex;gap:6px;flex-shrink:0}.doc-btns button{padding:7px 10px;font-size:12px}.btn-down{background:#0b1e3a;color:#fff}.btn-del{background:#ffebee;color:#d32f2f}
+.doc{border:1px solid #eee;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.doc b{font-size:13px}.doc small{color:#666;display:block}.doc-btns{display:flex;gap:6px;flex-shrink:0}.doc-btns button{padding:7px 10px;font-size:12px}.btn-down{background:#0b1e3a;color:#fff}.btn-del{background:#ffebee;color:#d32f2f}.btn-pub{background:#e8f5e9;color:#2e7d32}.btn-priv{background:#fff3e0;color:#ef6c00}
 .assign{margin-top:10px;background:#f1f1f1;border-radius:12px;padding:10px;font-size:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.assign select{padding:8px;border-radius:999px;border:1px solid #ddd}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0b1e3a;color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;z-index:99;display:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.client-panel{background:#fff;border-radius:20px;padding:18px;max-width:760px;margin:0 auto;text-align:left;color:#111}
+.timeline{display:flex;gap:6px;overflow-x:auto;padding:10px 0}.step{white-space:nowrap;font-size:11px;padding:7px 10px;border-radius:999px;background:#eee;color:#666}.step.done{background:#c8e6c9;color:#1b5e20;font-weight:700}.step.now{background:#0b1e3a;color:#fff;font-weight:800}
 </style>
 </head>
 <body>
-<header><h1>PORTO <span>BANK</span> • Processos</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="toggle"><button id="btnAnalista" class="active" onclick="setView('analista')">Visão Analista</button><button id="btnCliente" onclick="setView('cliente')">Visão Cliente</button></div><button class="btn-green" onclick="newCard()">+ Novo Processo</button><button class="btn-white" onclick="addColumn()">+ Nova Coluna</button></div></header>
+<header><h1>PORTO <span>BANK</span> • Processos</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="toggle"><button id="btnAnalista" class="active" onclick="setView('analista')">Visão Analista</button><button id="btnCliente" onclick="setView('cliente')">Visão Cliente</button></div><button class="btn-green" id="btnNew" onclick="newCard()">+ Novo Processo</button><button class="btn-white" id="btnCol" onclick="addColumn()">+ Nova Coluna</button></div></header>
 
 <div id="home">
   <h2 id="homeTitle">Olá, Edson 👋</h2>
-  <p>Busque direto pelo protocolo, sem precisar procurar no quadro</p>
+  <p id="homeSub">Busque direto pelo protocolo, sem precisar procurar no quadro</p>
   <div class="search-big"><span style="font-size:22px">🔍</span><input id="searchInput" placeholder="Digite o protocolo... ex: 20261128-4829" onkeydown="if(event.key==='Enter') doSearch()"><button onclick="doSearch()">Buscar</button></div>
   <div class="search-hint">Formato novo: <b>AAAAMMDD + número</b> • Ex: hoje = <b id="todayExample">20261128-XXXX</b> • Pode buscar também por nome</div>
-  <div class="quick"><button class="active" onclick="setHomeTab(this,'board')">📋 Ver Quadro</button><button onclick="setHomeTab(this,'wallet')">💼 Minha Carteira</button><button onclick="setHomeTab(this,'search')">🔍 Só Pesquisa</button></div>
+  <div class="quick" id="quickBar"><button class="active" onclick="setHomeTab(this,'board')">📋 Ver Quadro</button><button onclick="setHomeTab(this,'wallet')">💼 Minha Carteira</button><button onclick="setHomeTab(this,'search')">🔍 Só Pesquisa</button></div>
   <div class="wallet-bar" id="walletBar"><b>Carteira:</b><button id="wAll" onclick="setWallet('all')">Todos</button><button id="wMine" class="active" onclick="setWallet('mine')">Minha Carteira - Edson</button><button id="wUn" onclick="setWallet('unassigned')">Sem Analista</button><span style="font-size:12px;color:#666">• Na visão do cliente, carteira não aparece</span></div>
   <div id="searchResult" style="max-width:680px;margin:14px auto 0;text-align:left"></div>
 </div>
@@ -72,7 +74,7 @@ button{cursor:pointer;border:0;border-radius:999px;padding:9px 14px;font-weight:
 
 <div class="overlay" id="overlay"><div class="modal">
 <div class="modal-head"><div><b id="mTitle">Edson</b><div id="mSub" style="font-size:12px;opacity:.8"></div></div><button class="btn-ghost" onclick="closeModal()">✕</button></div>
-<div class="tabs"><button class="active" onclick="setTab(this,'overview')">Visão Geral</button><button onclick="setTab(this,'card')">Cartão do Processo</button><button onclick="setTab(this,'inter')">Interações</button><button onclick="setTab(this,'doc')">Documentos</button><button onclick="setTab(this,'notes')">Notas & Tarefas</button><button onclick="setTab(this,'hist')">Histórico</button></div>
+<div class="tabs" id="tabsBar"><button class="active" onclick="setTab(this,'overview')">Visão Geral</button><button onclick="setTab(this,'card')">Cartão do Processo</button><button onclick="setTab(this,'inter')">Interações</button><button onclick="setTab(this,'doc')">Documentos</button><button onclick="setTab(this,'notes')">Notas & Tarefas</button><button onclick="setTab(this,'hist')">Histórico</button></div>
 <div class="modal-body" id="tabContent"></div></div></div>
 <div class="overlay" id="delOverlay"><div class="modal"><div class="modal-head"><b>Excluir coluna</b><button class="btn-ghost" onclick="closeDel()">✕</button></div><div class="modal-body"><p id="delText"></p><div class="del-box"><button class="btn-ghost" style="background:#d32f2f" onclick="confirmDel('delete')">Excluir coluna junto com os cards</button><button class="btn-ghost" style="background:#0b1e3a" onclick="confirmDel('move')">Excluir coluna e mover todos os cards para Processo Criado</button><button onclick="closeDel()">Cancelar</button></div></div></div></div>
 <div class="toast" id="toast"></div>
@@ -80,16 +82,18 @@ button{cursor:pointer;border:0;border-radius:999px;padding:9px 14px;font-weight:
 <script>
 let view='analista', tab='overview', commentType='externa', walletFilter='mine', homeTab='board';
 let stages=["Processo Criado","Em Análise","Aguardando Cliente / Pendência","Retorno Cliente / AJ","Aprovado - Confirmação de Valores","Emissão de Contrato","Aguardando Assinatura","Emissão de ITBI","Pendente Pagamento do ITBI","ITBI Emitido","ITBI Pago","Fase de Registro","Liberação de Crédito","Processo Concluído","Negado / Cancelado"];
-const KEY='porto_bank_v2';
+const KEY='porto_bank_v3';
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify({stages,cards})); }catch(e){} }
 function load(){
   try{ const d=JSON.parse(localStorage.getItem(KEY)); if(d && d.cards){ stages=d.stages; return d.cards; } }catch(e){}
+  // migra v2: arquivos sem campo public viram privados
+  try{ const old=JSON.parse(localStorage.getItem('porto_bank_v2')); if(old && old.cards){ old.cards.forEach(c=>c.files.forEach(f=>{ if(f.public===undefined) f.public=false })); return old.cards; } }catch(e){}
   return null;
 }
 function makeTicket(){ const d=new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${Math.floor(1000+Math.random()*9000)}`; }
 document.getElementById('todayExample').innerText = (()=>{const d=new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-XXXX`;})();
 let cards = load() || [
-{id:1,client:"Edson Antônio Fernandes",ticket:"20261128-4829",stage:"Em Análise",assigned:"Edson",notes:[{text:"Aguardar assinatura até sexta-feira",color:"yellow"}],files:[{name:"RG.pdf",size:"1,2 MB",by:"cliente",url:""}],msgs:[{from:"cliente",text:"Boa tarde, já enviei os documentos.",type:"externa"},{from:"porto",text:"Recebemos, estamos em análise. ✅",type:"externa"},{from:"porto",text:"INTERNO: conferir renda.",type:"interna"}]},
+{id:1,client:"Edson Antônio Fernandes",ticket:"20261128-4829",stage:"Em Análise",assigned:"Edson",notes:[{text:"Aguardar assinatura até sexta-feira",color:"yellow"}],files:[{name:"RG.pdf",size:"1,2 MB",by:"cliente",url:"",public:false}],msgs:[{from:"cliente",text:"Boa tarde, já enviei os documentos.",type:"externa"},{from:"porto",text:"Recebemos, estamos em análise. ✅",type:"externa"},{from:"porto",text:"INTERNO: conferir renda.",type:"interna"}]},
 {id:2,client:"Maria Silva",ticket:"20261128-9157",stage:"Aguardando Cliente / Pendência",assigned:"Edson",notes:[{text:"Falta comprovante de renda",color:"yellow"}],files:[],msgs:[{from:"porto",text:"Falta o comprovante de renda.",type:"externa"}]},
 {id:3,client:"João Santos",ticket:"20261127-1023",stage:"Processo Criado",assigned:"",notes:[],files:[],msgs:[{from:"cliente",text:"Quero iniciar meu processo.",type:"externa"}]},
 ];
@@ -99,21 +103,51 @@ function esc(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 function senderName(m){ if(m.type==='interna') return 'Edson Antônio Fernandes do Nascimento'; if(view==='cliente') return m.from==='porto'?'Porto Bank':'Você'; return m.from==='porto'?'Porto Bank':'Edson Antônio Fernandes do Nascimento'; }
 function fileBy(f){ if(view==='cliente') return f.by==='porto'?'Porto Bank':'Você'; return f.by==='porto'?'Porto Bank':'Edson Antônio Fernandes do Nascimento'; }
 function visibleMsgs(c){ if(view==='cliente') return c.msgs.filter(m=>m.type!=='interna'); return c.msgs; }
+function visibleFiles(c){ if(view==='cliente') return c.files.filter(f=>f.public===true); return c.files; }
 function filteredCards(){ if(view==='cliente') return cards; if(walletFilter==='mine') return cards.filter(c=>c.assigned==='Edson'); if(walletFilter==='unassigned') return cards.filter(c=>!c.assigned); return cards; }
 function updateWalletCounts(){ const mine=cards.filter(c=>c.assigned==='Edson').length; const un=cards.filter(c=>!c.assigned).length; document.getElementById('wAll').innerText=`Todos (${cards.length})`; document.getElementById('wMine').innerText=`Minha Carteira - Edson (${mine})`; document.getElementById('wUn').innerText=`Sem Analista (${un})`; }
 function statusClass(st){ if(st.includes('Negado')) return 'st-negado'; if(st.includes('Aprovado')) return 'st-aprovado'; if(st.includes('Aguardando')) return 'st-aguardando'; return 'st-analise'; }
+function timelineHtml(c){
+  const idx = stages.indexOf(c.stage);
+  return `<div class="timeline">${stages.map((s,i)=>`<span class="step ${i<idx?'done':i===idx?'now':''}">${i<idx?'✅ ':i===idx?'📍 ':''}${esc(s)}</span>`).join('')}</div><p style="font-size:13px;margin-top:4px">Etapa atual: <b>${esc(c.stage)}</b> • Protocolo: <b>${esc(c.ticket)}</b></p>`;
+}
+function renderClientBoard(){
+  const b=document.getElementById('board');
+  const c = currentCard || cards[0];
+  if(!c){ b.innerHTML=''; return; }
+  const vis = visibleMsgs(c);
+  const files = visibleFiles(c);
+  b.innerHTML = `<div style="width:100%;display:flex;justify-content:center"><div class="client-panel">
+    <h3 style="margin-bottom:4px">Acompanhe seu processo</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:10px">Protocolo <b>${esc(c.ticket)}</b> • Atualizado em tempo real</p>
+    ${timelineHtml(c)}
+    <h4 style="margin-top:16px">💬 Comentários</h4>
+    <div class="chat">${vis.map(m=>`<div class="msg ${m.from==='porto'?'me':''}"><b>${senderName(m)}</b><span class="badge badge-ext">🌍 PÚBLICO</span><p style="margin-top:4px">${esc(m.text)}</p><span>10:42 ✓✓</span></div>`).join('') || '<p style="font-size:13px">Nenhum comentário público ainda.</p>'}</div>
+    <div class="input-row"><input id="clientMsg" placeholder="Escreva um comentário..."><button onclick="sendClientMsg()">Enviar</button></div>
+    <p style="font-size:11px;color:#666;margin-top:6px">Seu comentário vai aparecer para a equipe Porto Bank como público.</p>
+    <h4 style="margin-top:18px">📎 Documentos disponíveis para você (${files.length})</h4>
+    <div style="margin-top:8px">${files.map((f,i)=>`<div class="doc"><div><b>📄 ${esc(f.name)}</b><small>${esc(f.size)} • Enviado por ${fileBy(f)} • 🌍 Público</small></div><div class="doc-btns"><button class="btn-down" onclick="downloadClientFile(${i})">⬇ Baixar</button></div></div>`).join('') || '<p style="font-size:13px;color:#888">Nenhum documento liberado para você ainda.</p>'}</div>
+  </div></div>`;
+}
 function render(){
   updateWalletCounts();
-  document.getElementById('walletBar').style.display = view==='cliente' ? 'none' : 'flex';
-  document.getElementById('homeTitle').innerText = view==='cliente' ? 'Olá, acompanhe seu processo 👋' : 'Olá, Edson 👋';
-  const b=document.getElementById('board'); b.innerHTML='';
+  const isClient = view==='cliente';
+  document.getElementById('walletBar').style.display = isClient ? 'none' : 'flex';
+  document.getElementById('quickBar').style.display = isClient ? 'none' : 'flex';
+  document.getElementById('btnNew').style.display = isClient ? 'none' : 'inline-block';
+  document.getElementById('btnCol').style.display = isClient ? 'none' : 'inline-block';
+  document.getElementById('homeTitle').innerText = isClient ? 'Olá, acompanhe seu processo 👋' : 'Olá, Edson 👋';
+  document.getElementById('homeSub').innerText = isClient ? 'Digite seu protocolo para ver em que etapa está seu processo' : 'Busque direto pelo protocolo, sem precisar procurar no quadro';
+  const b=document.getElementById('board');
+  if(isClient){ renderClientBoard(); return; }
+  b.innerHTML='';
   const listAll=filteredCards();
   if(homeTab==='search'){ b.innerHTML='<div style="color:#fff;text-align:center;width:100%;padding:30px">Use a pesquisa gigante lá em cima para achar pelo protocolo.<br><button class="btn-white" style="margin-top:12px" onclick="setHomeTab(document.querySelector(\'.quick button\'),\'board\')">Voltar para o quadro</button></div>'; return; }
   let html='';
   stages.forEach(st=>{ const list=listAll.filter(c=>c.stage===st); if(homeTab==='wallet' && list.length===0) return;
     html+=`<div class="column"><div class="col-head"><div><b>${esc(st)}</b> <span class="count">${list.length}</span></div><div class="col-actions"><button class="dots" onclick="toggleMenu(event,'m${esc(st)}')">⋯</button><div class="menu" id="m${esc(st)}"><button onclick="renameColumn('${esc(st)}')">✏️ Renomear</button><button class="danger" onclick="askDelete('${esc(st)}')">🗑️ Excluir coluna</button></div></div></div>`;
     list.forEach(c=>{ const vis=visibleMsgs(c); const cls=statusClass(st);
-      html+=`<div class="card" onclick="openCard(${c.id})"><div class="card-top"><div class="avatar">${view==='cliente'?'PB':'EF'}</div><div><b>${view==='cliente'?'Porto Bank':esc(c.client)}</b><small>${view==='cliente'?'Atendimento Porto Bank':'Carteira: '+(esc(c.assigned)||'Sem analista')}</small></div><span class="status ${cls}">${esc(st.length>16?st.slice(0,16)+'...':st)}</span></div><div class="ticket">Protocolo: <b>${esc(c.ticket)}</b><br>${view==='cliente'?'Porto Bank':'Edson'}</div>${c.notes.length?`<div style="background:#fff68f;padding:7px 9px;border-radius:8px;font-size:11px;margin-bottom:6px">📌 ${esc(c.notes[0].text)}</div>`:''}<div class="bubble client">${esc(vis[0]?.text||'Sem mensagens')}</div><div class="bubble porto">${esc(vis[1]?.text||'Aguardando retorno...')}<div class="meta">10:42 ✓✓</div></div><div class="card-foot"><span class="pill">💬 Comentários (${vis.length})</span><span class="pill">📎 Arquivos (${c.files.length})</span><span class="pill">📝 Notas (${c.notes.length})</span></div></div>`;
+      html+=`<div class="card" onclick="openCard(${c.id})"><div class="card-top"><div class="avatar">EF</div><div><b>${esc(c.client)}</b><small>Carteira: ${(esc(c.assigned)||'Sem analista')}</small></div><span class="status ${cls}">${esc(st.length>16?st.slice(0,16)+'...':st)}</span></div><div class="ticket">Protocolo: <b>${esc(c.ticket)}</b><br>Edson</div>${c.notes.length?`<div style="background:#fff68f;padding:7px 9px;border-radius:8px;font-size:11px;margin-bottom:6px">📌 ${esc(c.notes[0].text)}</div>`:''}<div class="bubble client">${esc(vis[0]?.text||'Sem mensagens')}</div><div class="bubble porto">${esc(vis[1]?.text||'Aguardando retorno...')}<div class="meta">10:42 ✓✓</div></div><div class="card-foot"><span class="pill">💬 Comentários (${vis.length})</span><span class="pill">📎 Arquivos (${c.files.length}) • 🌍 Públicos (${c.files.filter(f=>f.public).length})</span><span class="pill">📝 Notas (${c.notes.length})</span></div></div>`;
     });
     html+=`</div>`;
   });
@@ -125,31 +159,34 @@ function doSearch(){
   if(!q){ res.innerHTML=''; return; }
   const found=cards.filter(c=>c.ticket.toLowerCase().includes(q)||c.client.toLowerCase().includes(q));
   if(!found.length){ res.innerHTML=`<div style="background:#fff;color:#111;border-radius:12px;padding:14px">Nenhum processo com <b>${esc(q)}</b>. Verifique o protocolo: formato <b>AAAAMMDD-XXXX</b> ex: 20261128-4829</div>`; return; }
-  res.innerHTML=found.map(c=>`<div style="background:#fff;color:#111;border-radius:12px;padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>${esc(c.client)}</b><br><span style="font-size:13px">Protocolo: <b>${esc(c.ticket)}</b> • ${esc(c.stage)} • Carteira: ${esc(c.assigned)||'Sem analista'}</span></div><button class="btn-green" onclick="openCard(${c.id})">Abrir →</button></div>`).join('');
+  res.innerHTML=found.map(c=>`<div style="background:#fff;color:#111;border-radius:12px;padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>${view==='cliente'?'Seu processo':esc(c.client)}</b><br><span style="font-size:13px">Protocolo: <b>${esc(c.ticket)}</b> • ${esc(c.stage)}</span></div><button class="btn-green" onclick="openCardOrClient(${c.id})">Abrir →</button></div>`).join('');
 }
+function openCardOrClient(id){ if(view==='cliente'){ currentCard=cards.find(c=>c.id===id); render(); window.scrollTo({top:0,behavior:'smooth'}); } else openCard(id); }
 function setHomeTab(btn,t){ document.querySelectorAll('.quick button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); homeTab=t; render(); }
 function setWallet(w){ walletFilter=w; ['wAll','wMine','wUn'].forEach(id=>document.getElementById(id).classList.remove('active')); document.getElementById(w==='all'?'wAll':w==='mine'?'wMine':'wUn').classList.add('active'); homeTab='wallet'; render(); }
 function toggleMenu(e,id){ e.stopPropagation(); document.querySelectorAll('.menu').forEach(m=>m.style.display='none'); const m=document.getElementById(id); if(m) m.style.display=m.style.display==='block'?'none':'block'; }
 document.addEventListener('click',()=>document.querySelectorAll('.menu').forEach(m=>m.style.display='none'));
-function setView(v){ view=v; document.getElementById('btnAnalista').className=v==='analista'?'active':''; document.getElementById('btnCliente').className=v==='cliente'?'active':''; render(); if(currentCard) openCard(currentCard.id); }
+function setView(v){ view=v; commentType='externa'; tab='overview'; document.getElementById('btnAnalista').className=v==='analista'?'active':''; document.getElementById('btnCliente').className=v==='cliente'?'active':''; document.getElementById('searchResult').innerHTML=''; render(); }
 function addColumn(){ const n=prompt('Nome da nova coluna:'); if(n){ stages.splice(stages.length-1,0,n); save(); render(); } }
 function renameColumn(old){ const n=prompt('Novo nome:',old); if(n){ stages=stages.map(s=>s===old?n:s); cards.forEach(c=>{if(c.stage===old)c.stage=n}); save(); render(); } }
 function askDelete(st){ delStage=st; const count=cards.filter(c=>c.stage===st).length; if(count===0){ if(confirm(`Excluir coluna "${st}"?`)){ stages=stages.filter(s=>s!==st); save(); render(); } return; } document.getElementById('delText').innerText=`A coluna "${st}" tem ${count} processo(s). O que você quer fazer?`; document.getElementById('delOverlay').classList.add('open'); }
 function confirmDel(mode){ if(mode==='delete') cards=cards.filter(c=>c.stage!==delStage); else cards.forEach(c=>{if(c.stage===delStage)c.stage='Processo Criado';}); stages=stages.filter(s=>s!==delStage); closeDel(); save(); render(); }
 function closeDel(){ document.getElementById('delOverlay').classList.remove('open'); }
 function newCard(){ const name=prompt('Nome do cliente:'); if(!name) return; const t=makeTicket(); cards.push({id:Date.now(),client:name,ticket:t,stage:'Processo Criado',assigned:'Edson',notes:[],files:[],msgs:[{from:'cliente',text:'Novo processo criado.',type:'externa'}]}); save(); render(); toast('Novo processo criado! Protocolo: '+t); }
-function openCard(id){ currentCard=cards.find(c=>c.id===id); document.getElementById('mTitle').innerText= view==='cliente'?'Porto Bank':currentCard.client; document.getElementById('mSub').innerText='Protocolo: '+currentCard.ticket+' • '+currentCard.stage; renderTab(); document.getElementById('overlay').classList.add('open'); }
+function openCard(id){ currentCard=cards.find(c=>c.id===id); if(view==='cliente'){ render(); return; } document.getElementById('mTitle').innerText=currentCard.client; document.getElementById('mSub').innerText='Protocolo: '+currentCard.ticket+' • '+currentCard.stage; document.getElementById('tabsBar').style.display='flex'; renderTab(); document.getElementById('overlay').classList.add('open'); }
 function setTab(btn,t){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); tab=t; renderTab(); }
 function renderTab(){
  const c=currentCard; if(!c) return;
  const notesHtml=`<div class="sticky-box"><div class="sticky-head"><div><b>📌 Informações Importantes</b><div style="font-size:11px;color:#666">Primeira coisa a ver ao tratar esse processo</div></div><span style="font-size:11px;background:#fff3cd;padding:4px 8px;border-radius:999px;font-weight:700">⭐ ${c.notes.length} notas</span></div><div class="sticky-grid">${c.notes.map((n,i)=>`<div class="note ${n.color}"><div class="pin"></div><button class="x" onclick="removeNote(${i})">✕</button>${esc(n.text)}</div>`).join('')}<button onclick="addNote()" style="width:150px;min-height:110px;border:2px dashed #ccc;background:#fff;border-radius:8px">+ Add Note<br><small>Adicionar nota</small></button></div></div>`;
  const vis=visibleMsgs(c);
- const chatHtml=`<div class="chat">${vis.map(m=>`<div class="msg ${m.from==='porto'?'me':''} ${m.type==='interna'?'internal':''}"><b>${senderName(m)}</b>${m.type==='interna'?'<span class="badge badge-int">🔒 INTERNA</span>':'<span class="badge badge-ext">🌍 EXTERNA</span>'}<p style="margin-top:4px">${esc(m.text)}</p><span>10:42 ✓✓</span></div>`).join('')||'<p style="font-size:13px">Sem comentários visíveis.</p>'}</div><div style="font-size:12px;margin-top:12px;font-weight:700">Escrever comentário como:</div><div class="seg" style="margin-top:6px"><button id="segExt" class="active" onclick="setCommentType('externa')">🌍 Externa - cliente vê como Porto Bank</button><button id="segInt" onclick="setCommentType('interna')">🔒 Interna - só analista vê</button></div><div class="input-row"><input id="newMsg" placeholder="Escreva um comentário..."><button onclick="sendMsg()">Enviar</button></div><div style="font-size:11px;color:#666;margin-top:6px" id="typeHint">🌍 Externa: vai aparecer para o cliente como <b>Porto Bank</b>.</div>`;
- const docsHtml=`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Documentos (${c.files.length})</h3><button class="btn-green" onclick="triggerFile()">📎 + Incluir Arquivo</button></div>${c.files.map((f,i)=>`<div class="doc"><div><b>📄 ${esc(f.name)}</b><small>${esc(f.size)} • Enviado por ${fileBy(f)}</small></div><div class="doc-btns"><button class="btn-down" onclick="downloadFile(${i})">⬇ Baixar</button><button class="btn-del" onclick="deleteFile(${i})">🗑</button></div></div>`).join('') || '<p style="font-size:13px;color:#888">Nenhum arquivo ainda.</p>'}</div>`;
- const assignHtml= view==='analista' ? `<div class="assign"><b>💼 Carteira:</b><select id="assignSel" onchange="changeAssign(this.value)"><option value="">Sem analista</option><option value="Edson" ${c.assigned==='Edson'?'selected':''}>Edson Antônio</option><option value="Maria" ${c.assigned==='Maria'?'selected':''}>Maria</option><option value="João" ${c.assigned==='João'?'selected':''}>João</option></select><span>Processo designado para: <b>${esc(c.assigned)||'Ninguém'}</b></span></div>` : '';
+ // ANALISTA: mantém escolha Externa / Interna. CLIENTE: não usa esse modal, usa o painel direto.
+ const segHtml = `<div style="font-size:12px;margin-top:12px;font-weight:700">Escrever comentário como:</div><div class="seg" style="margin-top:6px"><button id="segExt" class="active" onclick="setCommentType('externa')">🌍 Externa - cliente vê como Porto Bank</button><button id="segInt" onclick="setCommentType('interna')">🔒 Interna - só analista vê</button></div><div class="input-row"><input id="newMsg" placeholder="Escreva um comentário..."><button onclick="sendMsg()">Enviar</button></div><div style="font-size:11px;color:#666;margin-top:6px" id="typeHint">🌍 Externa: vai aparecer para o cliente como <b>Porto Bank</b>.</div>`;
+ const chatHtml=`<div class="chat">${vis.map(m=>`<div class="msg ${m.from==='porto'?'me':''} ${m.type==='interna'?'internal':''}"><b>${senderName(m)}</b>${m.type==='interna'?'<span class="badge badge-int">🔒 INTERNA</span>':'<span class="badge badge-ext">🌍 EXTERNA</span>'}<p style="margin-top:4px">${esc(m.text)}</p><span>10:42 ✓✓</span></div>`).join('')||'<p style="font-size:13px">Sem comentários visíveis.</p>'}</div>${segHtml}`;
+ const docsHtml=`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3>Documentos (${c.files.length}) • 🌍 Públicos: ${c.files.filter(f=>f.public).length}</h3><button class="btn-green" onclick="triggerFile()">📎 + Incluir Arquivo</button></div><p style="font-size:12px;color:#666;margin-bottom:12px">Arquivo novo entra como 🔒 Privado. Clique em <b>Tornar Público</b> para o cliente ver.</p>${c.files.map((f,i)=>`<div class="doc"><div><b>📄 ${esc(f.name)}</b><small>${esc(f.size)} • Enviado por ${fileBy(f)} • ${f.public?'🌍 Público - cliente vê':'🔒 Privado - só analista vê'}</small></div><div class="doc-btns"><button class="${f.public?'btn-priv':'btn-pub'}" onclick="toggleFilePublic(${i})">${f.public?'🔒 Tornar Privado':'🌍 Tornar Público'}</button><button class="btn-down" onclick="downloadFile(${i})">⬇ Baixar</button><button class="btn-del" onclick="deleteFile(${i})">🗑</button></div></div>`).join('') || '<p style="font-size:13px;color:#888">Nenhum arquivo ainda.</p>'}</div>`;
+ const assignHtml=`<div class="assign"><b>💼 Carteira:</b><select id="assignSel" onchange="changeAssign(this.value)"><option value="">Sem analista</option><option value="Edson" ${c.assigned==='Edson'?'selected':''}>Edson Antônio</option><option value="Maria" ${c.assigned==='Maria'?'selected':''}>Maria</option><option value="João" ${c.assigned==='João'?'selected':''}>João</option></select><span>Processo designado para: <b>${esc(c.assigned)||'Ninguém'}</b></span></div>`;
  let body='';
  if(tab==='overview') body=notesHtml+assignHtml+chatHtml+`<div style="margin-top:14px"><b>Visão Geral</b><p style="font-size:13px;color:#444;margin-top:6px">Protocolo ${esc(c.ticket)} • Etapa: ${esc(c.stage)} • Carteira: ${esc(c.assigned)||'Sem analista'}</p></div>`;
- if(tab==='card') body=notesHtml+assignHtml+`<h3 style="margin-top:14px">Cartão do Processo</h3><p style="font-size:13px;margin-top:8px">Cliente: ${view==='cliente'?'Porto Bank':esc(c.client)}<br>Protocolo: ${esc(c.ticket)}<br>Etapa: ${esc(c.stage)}</p>`+chatHtml;
+ if(tab==='card') body=notesHtml+assignHtml+`<h3 style="margin-top:14px">Cartão do Processo</h3><p style="font-size:13px;margin-top:8px">Cliente: ${esc(c.client)}<br>Protocolo: ${esc(c.ticket)}<br>Etapa: ${esc(c.stage)}</p>`+chatHtml;
  if(tab==='inter') body=notesHtml+assignHtml+`<h3 style="margin-top:14px">Interações</h3>`+chatHtml;
  if(tab==='doc') body=notesHtml+assignHtml+docsHtml;
  if(tab==='notes') body=notesHtml+`<h3 style="margin-top:14px">Notas & Tarefas</h3><p style="font-size:13px;margin-top:8px">Notas importantes no quadrinho acima.</p>`;
@@ -161,11 +198,14 @@ function changeAssign(v){ currentCard.assigned=v; save(); renderTab(); render();
 function setCommentType(t){ commentType=t; document.getElementById('segExt').classList.toggle('active',t==='externa'); document.getElementById('segInt').classList.toggle('active',t==='interna'); document.getElementById('typeHint').innerHTML= t==='externa' ? '🌍 Externa: vai aparecer para o cliente como <b>Porto Bank</b>.' : '🔒 Interna: <b>só analista vê</b>.'; }
 function addNote(){ const t=prompt('Escreva a informação importante:'); if(!t) return; const colors=['yellow','pink','green','blue']; currentCard.notes.push({text:t,color:colors[Math.floor(Math.random()*colors.length)]}); save(); renderTab(); render(); }
 function removeNote(i){ if(confirm('Retirar essa nota?')){ currentCard.notes.splice(i,1); save(); renderTab(); render(); } }
-function sendMsg(){ const inp=document.getElementById('newMsg'); if(!inp.value) return; currentCard.msgs.push({from: view==='cliente'?'cliente':'porto', text:inp.value, type: commentType}); inp.value=''; save(); renderTab(); render(); }
+function sendMsg(){ const inp=document.getElementById('newMsg'); if(!inp.value) return; currentCard.msgs.push({from:'porto', text:inp.value, type: commentType}); inp.value=''; save(); renderTab(); render(); toast(commentType==='interna' ? 'Comentário interno salvo 🔒' : 'Comentário público enviado 🌍'); }
+function sendClientMsg(){ const inp=document.getElementById('clientMsg'); if(!inp || !inp.value) return; const c=currentCard || cards[0]; c.msgs.push({from:'cliente', text:inp.value, type:'externa'}); save(); render(); toast('Comentário enviado para a Porto Bank ✅'); }
 function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
 function triggerFile(){ document.getElementById('fileInput').click(); }
-function onFileSelected(e){ const file=e.target.files[0]; if(!file) return; const url=URL.createObjectURL(file); const size= file.size>1024*1024 ? (file.size/1024/1024).toFixed(1)+' MB' : Math.max(1,Math.round(file.size/1024))+' KB'; currentCard.files.push({name:file.name,size:size,by: view==='cliente'?'cliente':'porto', url:url}); e.target.value=''; save(); renderTab(); render(); toast('Arquivo "'+file.name+'" incluído!'); }
+function onFileSelected(e){ const file=e.target.files[0]; if(!file) return; const url=URL.createObjectURL(file); const size= file.size>1024*1024 ? (file.size/1024/1024).toFixed(1)+' MB' : Math.max(1,Math.round(file.size/1024))+' KB'; currentCard.files.push({name:file.name,size:size,by:'porto', url:url, public:false}); e.target.value=''; save(); renderTab(); render(); toast('Arquivo "'+file.name+'" incluído como 🔒 Privado! Clique em Tornar Público para o cliente ver.'); }
+function toggleFilePublic(i){ const f=currentCard.files[i]; f.public=!f.public; save(); renderTab(); render(); toast(f.public ? 'Arquivo agora é 🌍 Público - cliente vê' : 'Arquivo agora é 🔒 Privado - cliente NÃO vê'); }
 function downloadFile(i){ const f=currentCard.files[i]; if(f.url){ const a=document.createElement('a'); a.href=f.url; a.download=f.name; a.click(); } else { toast('Download simulado: "'+f.name+'"'); } }
+function downloadClientFile(i){ const c=currentCard || cards[0]; const f=visibleFiles(c)[i]; if(f && f.url){ const a=document.createElement('a'); a.href=f.url; a.download=f.name; a.click(); } else { toast('Download simulado: "'+(f?f.name:'')+'"'); } }
 function deleteFile(i){ if(confirm('Excluir "'+currentCard.files[i].name+'"?')){ currentCard.files.splice(i,1); save(); renderTab(); render(); } }
 render();
 </script>
